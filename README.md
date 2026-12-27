@@ -95,7 +95,7 @@ Non-JVM implementations can pin this repository as a Git submodule or checkout a
 │   │   │   ├── DeltaTableInfo.java                   # Immutable fixture metadata model
 │   │   │   └── DeltaVerificationTables.java          # Zero-dependency discovery & extraction API
 │   │   └── resources/
-│   │       ├── delta-verification/index.json         # Machine-readable index of all 112 fixtures
+│   │       ├── delta-verification/index.json         # Machine-readable index of all fixtures
 │   │       └── golden/                               # Unmodified Delta Lake golden tables
 │   └── test/
 │       └── java/.../deltaverification/
