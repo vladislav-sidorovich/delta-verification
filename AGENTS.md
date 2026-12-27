@@ -69,7 +69,7 @@ or table features (`readerFeatures`, `writerFeatures`).
     python3 dev/generate_index.py
     ```
 - **`src/main/resources/golden/`**
-  - The tables in `delta-io/delta` are immutable. It is only allowed to add or remove tables, but not editing.
+  - Existing tables in `delta-io/delta` are immutable: you may add or remove tables, but do not edit existing ones.
   - When adding/removing fixtures, update hardcoded counts in `DeltaVerificationTablesTest.java` (Delta tables, total fixtures, min file count) and `README.md`, then run `./gradlew check`.
 
 ## 3. Building & Publishing to Maven Central
