@@ -2074,6 +2074,24 @@
       ]
     },
     {
+      "name": "partitioned-remove-without-partition-values",
+      "resourcePath": "golden/partitioned-remove-without-partition-values",
+      "hasDeltaLog": true,
+      "latestVersion": 1,
+      "hasCheckpoint": false,
+      "minReaderVersion": 1,
+      "minWriterVersion": 2,
+      "readerFeatures": [],
+      "writerFeatures": [],
+      "files": [
+        "_delta_log/00000000000000000000.json",
+        "_delta_log/00000000000000000001.json",
+        "part=a/part-00000-0c6ad992-bd33-4672-8330-4601190d41bf.c000.snappy.parquet",
+        "part=b/part-00000-fdb80c82-a25a-49fc-896b-420e135938fb.c000.snappy.parquet",
+        "part=c/part-00000-d5dfb1a2-05f5-4a89-9bb7-0b174be7f20f.c000.snappy.parquet"
+      ]
+    },
+    {
       "name": "snapshot-data0",
       "resourcePath": "golden/snapshot-data0",
       "hasDeltaLog": true,

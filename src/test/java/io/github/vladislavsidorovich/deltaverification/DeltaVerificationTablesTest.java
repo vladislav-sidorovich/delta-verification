@@ -50,8 +50,8 @@ class DeltaVerificationTablesTest {
         List<String> tableNames = DeltaVerificationTables.tableNames();
         List<String> allNames = DeltaVerificationTables.allFixtureNames();
 
-        assertEquals(108, tableNames.size());
-        assertEquals(111, allNames.size());
+        assertEquals(109, tableNames.size());
+        assertEquals(112, allNames.size());
 
         List<String> sorted = new ArrayList<String>(allNames);
         Collections.sort(sorted);
@@ -60,8 +60,18 @@ class DeltaVerificationTablesTest {
         assertTrue(tableNames.contains("snapshot-data0"));
         assertTrue(tableNames.contains("hive/deltatbl-partitioned"));
         assertTrue(tableNames.contains("data-reader-date-types-America/Los_Angeles"));
+        assertTrue(tableNames.contains("partitioned-remove-without-partition-values"));
         assertFalse(tableNames.contains("no-delta-log-folder"));
         assertTrue(allNames.contains("no-delta-log-folder"));
+
+        DeltaTableInfo removeNoPartitionValues =
+                DeltaVerificationTables.fixture("partitioned-remove-without-partition-values").orElseThrow();
+        assertTrue(removeNoPartitionValues.hasDeltaLog());
+        assertFalse(removeNoPartitionValues.hasCheckpoint());
+        assertEquals(Integer.valueOf(1), removeNoPartitionValues.latestVersion().orElseThrow());
+        assertEquals(Integer.valueOf(1), removeNoPartitionValues.minReaderVersion().orElseThrow());
+        assertEquals(Integer.valueOf(2), removeNoPartitionValues.minWriterVersion().orElseThrow());
+        assertFalse(removeNoPartitionValues.notice().isPresent());
 
         DeltaTableInfo dvTable = DeltaVerificationTables.fixture("dv-partitioned-with-checkpoint").orElseThrow();
         assertTrue(dvTable.hasDeltaLog());
@@ -121,6 +131,28 @@ class DeltaVerificationTablesTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> DeltaVerificationTables.extractTable("non-existent-table", tempDir));
+    }
+
+    @Test
+    void extractsPartitionedRemoveWithoutPartitionValuesFixture(@TempDir Path tempDir) throws IOException {
+        Path tableDir = DeltaVerificationTables.extractTable(
+                "partitioned-remove-without-partition-values", tempDir);
+        assertTrue(Files.isDirectory(tableDir.resolve("_delta_log")));
+        assertTrue(Files.isDirectory(tableDir.resolve("part=a")));
+        assertTrue(Files.isDirectory(tableDir.resolve("part=b")));
+        assertTrue(Files.isDirectory(tableDir.resolve("part=c")));
+
+        String commit0 = new String(
+                Files.readAllBytes(tableDir.resolve("_delta_log/00000000000000000000.json")),
+                StandardCharsets.UTF_8);
+        assertTrue(commit0.contains("\"partitionColumns\":[\"part\"]"));
+
+        String commit1 = new String(
+                Files.readAllBytes(tableDir.resolve("_delta_log/00000000000000000001.json")),
+                StandardCharsets.UTF_8);
+        assertTrue(commit1.contains("\"remove\":{"));
+        assertFalse(commit1.contains("\"partitionValues\""));
+        assertFalse(commit1.contains("\"extendedFileMetadata\""));
     }
 
     @Test
@@ -191,7 +223,7 @@ class DeltaVerificationTablesTest {
         for (DeltaTableInfo info : DeltaVerificationTables.allFixtures()) {
             expectedTotalFiles += info.files().size();
         }
-        assertTrue(verifiedFiles.size() >= 1193);
+        assertTrue(verifiedFiles.size() >= 1198);
         assertEquals(expectedTotalFiles, verifiedFiles.size());
     }
 }

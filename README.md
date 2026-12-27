@@ -59,7 +59,7 @@ class MyDeltaReaderTest {
 
     @Test
     void readsGoldenTable(@TempDir Path tempDir) throws Exception {
-        // List all 108 Delta tables (fixtures containing `_delta_log`)
+        // List all 109 Delta tables (fixtures containing `_delta_log`)
         List<String> tables = DeltaVerificationTables.tableNames();
 
         // Inspect table protocol metadata before running reader assertions
@@ -95,7 +95,7 @@ Non-JVM implementations can pin this repository as a Git submodule or checkout a
 │   │   │   ├── DeltaTableInfo.java                   # Immutable fixture metadata model
 │   │   │   └── DeltaVerificationTables.java          # Zero-dependency discovery & extraction API
 │   │   └── resources/
-│   │       ├── delta-verification/index.json         # Machine-readable index of all 111 fixtures
+│   │       ├── delta-verification/index.json         # Machine-readable index of all 112 fixtures
 │   │       └── golden/                               # Unmodified Delta Lake golden tables
 │   └── test/
 │       └── java/.../deltaverification/
