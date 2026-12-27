@@ -86,8 +86,6 @@ Non-JVM implementations can pin this repository as a Git submodule or checkout a
 
 ```text
 .
-├── build.gradle                                      # Gradle build & Maven Central publishing config
-├── settings.gradle                                   # Gradle settings (preserves ._*.crc & %/# paths)
 ├── dev/
 │   ├── generate_index.py                             # Regenerates delta-verification/index.json
 │   └── validate_fixtures.py                          # Verifies index.json matches golden/ 1:1
@@ -102,7 +100,6 @@ Non-JVM implementations can pin this repository as a Git submodule or checkout a
 │   └── test/
 │       └── java/.../deltaverification/
 │           └── DeltaVerificationTablesTest.java      # Verifies discovery & byte-exact JAR extraction
-├── LICENSE                                           # MIT License + Apache-2.0 third-party license text
 └── NOTICE                                            # Attribution notices for Delta Lake golden tables
 ```
 
