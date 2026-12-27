@@ -18,7 +18,7 @@ Generating test tables dynamically in every test suite requires spinning up Apac
 
 ```groovy
 dependencies {
-    testImplementation 'io.github.vladislav-sidorovich:delta-verification:0.1.0'
+    testImplementation 'io.github.vladislav-sidorovich:delta-verification:0.2.0'
 }
 ```
 
@@ -26,7 +26,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.vladislav-sidorovich:delta-verification:0.1.0")
+    testImplementation("io.github.vladislav-sidorovich:delta-verification:0.2.0")
 }
 ```
 
@@ -36,7 +36,7 @@ dependencies {
 <dependency>
     <groupId>io.github.vladislav-sidorovich</groupId>
     <artifactId>delta-verification</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <scope>test</scope>
 </dependency>
 ```
